@@ -1,0 +1,1 @@
+Je ne veux pas de commentaire dans le code, un bon code se passe de commentaire
