@@ -27,7 +27,8 @@ export class GameGateway
   }
 
   handleConnection(client: Socket) {
-    this.gameService.addPlayer(client);
+    const pseudo = client.handshake.query.pseudo as string;
+    this.gameService.addPlayer(client, pseudo);
   }
 
   handleDisconnect(client: Socket) {
@@ -35,7 +36,11 @@ export class GameGateway
   }
 
   @SubscribeMessage('castSpell')
-  handleCastSpell(client: Socket, payload: { spell: Spells }): void {
-    this.gameService.castSpell(client.id, payload.spell);
+  handleCastSpell(
+    client: Socket,
+    payload: { spell: Spells },
+  ): { status: string } {
+    const result = this.gameService.castSpell(client.id, payload.spell);
+    return { status: result };
   }
 }

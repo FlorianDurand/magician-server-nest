@@ -23,12 +23,14 @@ export class GameService {
     this.server = server;
   }
 
-  addPlayer(playerSocket: Socket) {
+  addPlayer(playerSocket: Socket, pseudo: string) {
     const player: Player = {
       id: playerSocket.id,
+      pseudo,
       socket: playerSocket,
       hp: DEFAULT_HP,
       shields: { ...DEFAULT_SHIELDS },
+      lastSpell: null,
     };
 
     if (this.waitingPlayer) {
@@ -64,16 +66,19 @@ export class GameService {
     }
   }
 
-  castSpell(casterId: string, spellName: Spells) {
+  castSpell(casterId: string, spellName: Spells): string {
     const gameId = this.playerToGame.get(casterId);
-    if (!gameId) return;
+    if (!gameId) return 'Player not in a game';
 
     const game = this.games.get(gameId);
-    if (!game) return;
+    if (!game) return 'Game not found';
 
     const casterIndex = game.players.findIndex((p) => p.id === casterId);
     const targetIndex = game.players.findIndex((p) => p.id !== casterId);
-    if (casterIndex === -1 || targetIndex === -1) return;
+    if (casterIndex === -1 || targetIndex === -1)
+      return 'Could not find players in game';
+
+    game.players[casterIndex].lastSpell = spellName;
 
     const { updatedCaster, updatedTarget } =
       this.spellService.applySpellEffects(
@@ -88,8 +93,10 @@ export class GameService {
     const gameState = {
       players: game.players.map((p) => ({
         id: p.id,
+        pseudo: p.pseudo,
         hp: p.hp,
         shields: p.shields,
+        lastSpell: p.lastSpell,
       })),
     };
 
@@ -98,6 +105,7 @@ export class GameService {
     if (updatedTarget.hp === 0) {
       this.endGame(gameId, casterId);
     }
+    return 'ok';
   }
 
   private createGame(player1: Player, player2: Player) {
@@ -117,8 +125,10 @@ export class GameService {
       gameId: gameId,
       players: game.players.map((p) => ({
         id: p.id,
+        pseudo: p.pseudo,
         hp: p.hp,
         shields: p.shields,
+        lastSpell: p.lastSpell,
       })),
     });
   }
