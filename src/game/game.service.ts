@@ -118,8 +118,8 @@ export class GameService {
     this.playerToGame.set(player1.id, gameId);
     this.playerToGame.set(player2.id, gameId);
 
-    player1.socket.join(gameId);
-    player2.socket.join(gameId);
+    void player1.socket.join(gameId);
+    void player2.socket.join(gameId);
 
     this.server.to(gameId).emit('gameStarted', {
       gameId: gameId,

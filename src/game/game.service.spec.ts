@@ -44,7 +44,7 @@ describe('GameService', () => {
   });
 
   it('should put a single player in the waiting queue', () => {
-    gameService.addPlayer(mockSocket as Socket);
+    gameService.addPlayer(mockSocket as Socket, 'player1');
     expect(mockSocket.emit).toHaveBeenCalledWith('status', {
       message: 'Waiting for another player...',
     });
@@ -62,8 +62,8 @@ describe('GameService', () => {
       emit: jest.fn(),
     } as Partial<Socket>;
 
-    gameService.addPlayer(player1Socket as Socket);
-    gameService.addPlayer(player2Socket as Socket);
+    gameService.addPlayer(player1Socket as Socket, 'player1');
+    gameService.addPlayer(player2Socket as Socket, 'player2');
 
     expect(player1Socket.join).toHaveBeenCalledWith(expect.any(String));
     expect(player2Socket.join).toHaveBeenCalledWith(expect.any(String));
@@ -85,8 +85,8 @@ describe('GameService', () => {
       join: jest.fn(),
       emit: jest.fn(),
     } as Partial<Socket>;
-    gameService.addPlayer(player1Socket as Socket);
-    gameService.addPlayer(player2Socket as Socket);
+    gameService.addPlayer(player1Socket as Socket, 'player1');
+    gameService.addPlayer(player2Socket as Socket, 'player2');
 
     gameService.castSpell('player1', Spells.FIREBALL);
 

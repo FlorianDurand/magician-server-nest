@@ -19,15 +19,19 @@ describe('SpellService', () => {
 
     mockPlayer1 = {
       id: 'player1',
+      pseudo: 'player1',
       socket: {} as Socket,
       hp: DEFAULT_HP,
       shields: { ...DEFAULT_SHIELDS },
+      lastSpell: null,
     };
     mockPlayer2 = {
       id: 'player2',
+      pseudo: 'player2',
       socket: {} as Socket,
       hp: DEFAULT_HP,
       shields: { ...DEFAULT_SHIELDS },
+      lastSpell: null,
     };
   });
 
